@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Automate the Routine files</title>
+<meta name="description" content="Free workbooks, 40 prompts, formulas, forms and scripts for the book Automate the Routine with AI, Keep the Life.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1217);--ink:light-dark(#10131a,#e9ecf1);--soft:light-dark(#4a5160,#a9b2c0);--line:light-dark(#cfd6e0,#303846);--blue:light-dark(#0b4f8a,#0a3f6e);--link:light-dark(#0b4f8a,#8cc4f2);--red:light-dark(#c1121f,#ff7a80);--tint:light-dark(#e6eff7,#17212d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Literata,Georgia,serif;overflow-x:clip}
+.band{padding-block:clamp(32px,4.5vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1160px;margin:auto}
+.top{background:var(--blue);color:#fff;overflow:hidden}
+.top .in{display:grid;gap:36px;grid-template-columns:minmax(0,1fr)}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;font-weight:700;margin:0 0 16px;text-wrap:balance}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;margin:0 0 10px}
+h3{font-size:21px;line-height:1.25;margin:0 0 6px}
+p{margin:0 0 12px;max-width:66ch}
+.top p{font-size:18px}
+a{color:var(--link)}.top a{color:#fff}
+nav{display:flex;gap:6px;overflow-x:auto;border-bottom:1px solid var(--line);background:var(--bg);padding:6px max(5vw,16px)}
+nav a{flex:none;padding:10px 12px;color:var(--ink);text-decoration:none;font-size:16px}nav a:hover{text-decoration:underline}
+@media(min-width:900px){nav{position:sticky;top:0;z-index:2}.top .in{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center}}
+.sheet{background:#fff;color:#10131a;font:14px/1.35 Calibri,Carlito,Arial,sans-serif;box-shadow:14px 14px 0 #073459}
+.sheet b{display:block;background:#1d6b3f;color:#fff;padding:9px 12px;font-size:14px}
+.sheet table{width:100%;border-collapse:collapse}
+.sheet td,.sheet th{border:1px solid #d3d9e1;padding:9px 10px;text-align:left;vertical-align:top}
+.sheet th{background:#e6eff7;font-weight:700}
+.sheet i{font-style:normal;font-weight:700}
+.go{background:#dcefe2}.wait{background:#fff3cf}.stop{background:#f9d6d8}
+.tabs{display:flex;gap:2px;overflow:hidden;background:#eef1f5;padding:6px 8px 0}
+.tabs span{flex:none;padding:5px 9px;font-size:13px;background:#dde3ea}.tabs span.on{background:#fff;font-weight:700}
+.book{display:grid;gap:8px 32px;padding-block:22px;border-top:1px solid var(--line)}
+@media(min-width:760px){.book{grid-template-columns:minmax(0,1fr) 250px;align-items:start}}
+.book p{margin-bottom:6px}.small{font-size:15px;color:var(--soft)}
+.acts{display:flex;flex-direction:column;gap:8px}
+button,.dl{font:600 16px/1.2 Literata,Georgia,serif;min-height:44px;padding:11px 16px;border:1.5px solid var(--link);background:none;color:var(--link);border-radius:4px;cursor:pointer;text-decoration:none;text-align:center;display:inline-block}
+.dl.main{background:var(--blue);border-color:var(--blue);color:#fff}
+button:hover,.dl:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+input{font:16px Literata,Georgia,serif;width:100%;max-width:460px;min-height:46px;padding:10px 12px;border:1.5px solid var(--soft);border-radius:4px;background:var(--bg);color:var(--ink)}
+label{display:block;font-weight:600;margin:14px 0 6px}
+.alt{background:var(--tint)}
+details{border-top:1px solid var(--line)}
+summary{cursor:pointer;padding:13px 0;font-weight:600;min-height:44px}
+summary span{font-weight:400;color:var(--soft);font-size:15px;margin-left:6px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.5 ui-monospace,Consolas,monospace;background:var(--tint);padding:14px 16px;margin:0 0 10px;border-radius:4px}
+.alt pre{background:var(--bg)}
+.code pre{white-space:pre;overflow:auto;max-height:340px;font-size:13px}
+details button{margin-bottom:18px}
+.f{display:grid;gap:6px 20px;padding:12px 0;border-top:1px solid var(--line)}
+@media(min-width:760px){.f{grid-template-columns:minmax(0,4fr) minmax(0,6fr) 96px;align-items:center}}
+.f code{font:14px/1.45 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+ol,ul{padding-left:22px;max-width:66ch}li{margin-bottom:6px}
+#note{position:fixed;left:16px;right:16px;bottom:16px;max-width:520px;margin:auto;background:#10131a;color:#fff;padding:13px 16px;border-radius:4px;border:1px solid #58616f;z-index:3}
+#note[hidden]{display:none}
+</style></head><body>
+<header class="band top"><div class="in"><div>
+<h1>Free files for Automate the Routine with AI, Keep the Life</h1>
+<p>Four workbooks, 40 prompts, ten formulas, two blank forms, and three small scripts. Everything the book sends you here for. There is nothing to pay and nothing to sign up for.</p>
+<p>New here? Start with the empty Work Ledger and write in it for one week.</p>
+</div>
+<div class="sheet" role="img" aria-label="The Approvals sheet of the Work Ledger, with four example rows and their status"><b>Work Ledger, sheet Approvals (example data)</b>
+<table><tr><th>What is ready</th><th>Goes to</th><th>Status</th></tr>
+<tr><td>Reply about the contract</td><td>Mrs. Kim</td><td class="go"><i>GO</i></td></tr>
+<tr><td>Reminder 2, invoice 318</td><td>Lumen Studio</td><td class="wait"><i>WAITING</i></td></tr>
+<tr><td>Offer, 30 oak shelves</td><td>Lind Interiors</td><td class="wait"><i>EXPIRED: ASK AGAIN</i></td></tr>
+<tr><td>Refund, 40 euro</td><td>web form</td><td class="stop"><i>STOP: DONE WITHOUT A YES</i></td></tr></table>
+<div class="tabs"><span>Log</span><span>Jobs</span><span>Open</span><span>Waiting</span><span class="on">Approvals</span><span>Systems</span><span>Dates</span></div></div>
+</div></header>
+<nav aria-label="Sections"><a href="#workbooks">Workbooks</a><a href="#prompts">Prompts</a><a href="#formulas">Formulas</a><a href="#forms">Forms</a><a href="#scripts">Scripts</a><a href="#before">Before you use them</a></nav>
+<main>
+<section class="band" id="workbooks"><div class="in"><h2>Four workbooks</h2>
+<p>They open in Excel, Google Sheets, or the free LibreOffice. Look at the example first, then fill in the empty one. Type only in the colored cells.</p><div id="wb"></div></div></section>
+<section class="band alt" id="prompts"><div class="in"><h2>The 40 prompts</h2>
+<p>Open one, copy it, and replace what stands in square brackets. The chapter tells you when to use it and what to check.</p>
+<label for="q">Search the prompts</label><input id="q" type="search" autocomplete="off" placeholder="For example: meeting"><p class="small" id="count" role="status" style="margin-top:8px"></p><div id="pr"></div></div></section>
+<section class="band" id="formulas"><div class="in"><h2>Ten small formulas</h2>
+<p>For your own table, if you do not want a workbook. Each stands in row 2 and is copied down. In some countries you must write a semicolon in place of each comma.</p><div id="fo"></div></div></section>
+<section class="band alt" id="forms"><div class="in"><h2>Two blank forms</h2><p>You may copy them for your own use and for free group sessions.</p><div id="fm"></div></div></section>
+<section class="band" id="scripts"><div class="in"><h2>Three small scripts</h2>
+<p>All three are optional. Read the chapter first, and try each one on copies or on example data.</p><div id="co"></div></div></section>
+<section class="band alt" id="before"><div class="in"><h2>Before you use them</h2>
+<ul><li>Never type passwords, card numbers, or diagnoses into a workbook or a prompt.</li>
+<li>If the computer or the data belongs to your employer, ask first. Chapter 3 has the questions.</li>
+<li>The prompts were tested in December 2026, on invented data, with one strong AI assistant. Test them with yours. Chapter 7 shows how.</li>
+<li>The workbooks were tested in LibreOffice, and not in every version of Excel or Google Sheets. The two scripts for Google Sheets have not run in a live account. The Python tool was tested on Linux.</li>
+<li>All names, companies, and amounts in the examples are invented.</li></ul>
+<p class="small">Copyright 2027 Akmalkhodja Zaynidinov. Free for your own work. Please do not sell the files. General information only, and not legal, tax, or medical advice.</p></div></section>
+</main><div id="note" role="status" hidden></div>
+<script src="data.js"></script>
+<script>{
+const $=i=>document.getElementById(i), el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+let timer;const say=t=>{$('note').textContent=t;$('note').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('note').hidden=true,6000)};
+const copyBtn=(text,name)=>{const b=el('button','','Copy');b.type='button';b.setAttribute('aria-label','Copy '+name);b.onclick=async()=>{try{await navigator.clipboard.writeText(text);b.textContent='Copied';setTimeout(()=>b.textContent='Copy',2000)}catch(e){const r=document.createRange(),p=b.parentNode.querySelector('pre,code');r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r);say('The text is selected. Copy it with your keyboard or the menu.')}};return b};
+// On an ordinary web address the links below simply download. Inside claude.ai the page has to ask for it.
+const inClaude=!!(window.claude&&claude.use);let dl=null;if(inClaude)claude.use('downloads').then(d=>dl=d).catch(()=>{});
+const file=(f,label,main)=>{const a=el('a','dl'+(main?' main':''),label);a.href='files/'+f;a.setAttribute('download',f);
+ if(inClaude)a.onclick=async e=>{e.preventDefault();if(!dl)return say('This view cannot hand out files. Open the page in your browser, signed in to Claude.');try{const r=await fetch('files/'+f);if(!r.ok)throw 0;await dl.save({filename:f,data:await r.blob()});say(f+' was handed to your browser.')}catch(x){if(x&&x.code==='declined')return;say('The file could not be saved here. Try again in a browser on a computer.')}};return a};
+const W=[
+['Work Ledger','Chapters 1, 2, 3, 7, 13, 14, 16, 17','The main table of the book: work log, jobs, Net Minutes, prompt shelf, open and waiting lists, invoices, approvals, systems, and expiry dates.','Work_Ledger'],
+['Report Kit','Chapter 10','The week, line by line, and the Numbers Gate that stops a report when a figure does not add up.','Report_Kit'],
+['Table Kit','Chapter 11','Paste a messy invoice table. It cleans what a rule can clean and names the rows to ask about.','Table_Kit'],
+['Bill Radar','Chapter 17','Household bills, bills that did not come, and subscriptions before they renew. It opens with a few example rows. Delete them when you begin.','Bill_Radar_Starter']];
+for(const [t,c,d,f] of W){const r=el('div','book'),x=el('div'),a=el('div','acts');x.append(el('h3','',t),el('p','',d),el('p','small',c));
+ if(f==='Bill_Radar_Starter')a.append(file(f+'.xlsx','Download workbook',1));else a.append(file(f+'_Empty.xlsx','Download empty',1),file(f+'_Example.xlsx','Download example'));r.append(x,a);$('wb').append(r)}
+const items=DATA.prompts.map(p=>{const d=el('details'),s=el('summary','',p.n+'. '+p.t);s.append(el('span','','Chapter '+p.c));d.append(s,el('pre','',p.x),copyBtn(p.x,'prompt '+p.n));$('pr').append(d);return[d,(p.n+' '+p.t+' '+p.x).toLowerCase()]});items[0][0].open=true;
+const find=()=>{const q=$('q').value.trim().toLowerCase();let n=0;for(const[d,t]of items){const ok=q.split(/\s+/).every(w=>t.includes(w));d.hidden=!ok;n+=ok}$('count').textContent=q?(n?n+' of 40 prompts':'No prompt has these words. Try one shorter word.'):''};$('q').oninput=find;
+for(const[t,f]of DATA.formulas){const r=el('div','f');r.append(el('div','',t),el('code','',f),copyBtn(f,'formula'));$('fo').append(r)}
+for(const f of DATA.forms){const d=el('details');d.open=true;d.append(el('summary','',f.t),el('pre','',f.x),copyBtn(f.x,f.t));$('fm').append(d)}
+const CO={'watchdog.gs':['Watchdog','Chapter 16. For Google Sheets. One email when a system falls silent.',['Upload the Work Ledger to Google Drive and open it as a Google Sheet.','Open Extensions, then Apps Script. Delete what is there and paste the script.','Save, choose installWatchdog, and press Run. Google asks for permission.','Set the date of a daily system back by three days, choose watchdog, and press Run. A mail should arrive.']],
+'bill_radar.gs':['Bill Radar reminders','Chapter 17. For Google Sheets. Puts each bill into your calendar.',['Upload the Bill Radar workbook to Google Drive and open it as a Google Sheet.','Open Extensions, then Apps Script. Delete what is there, paste the script, and save.','Reload the sheet. A menu called Bill Radar appears. Choose Run the daily check now, and allow access to the sheet and the calendar.','Look at your calendar. If the example bills are there, delete them, enter your own, and choose Turn on the daily check.','To stop it, type OFF into cell C3 of the Bills sheet.']],
+'tidy_downloads.py':['Folder Janitor','Chapter 15. For your computer, with Python. It lists first and moves only when you add --do.',['Save the text as tidy_downloads.py.','Make a folder called Test and put copies of ten files in it.','Run it on that folder first. The chapter gives the commands step by step.']]};
+for(const c of DATA.code){const[t,s,st]=CO[c.f],d=el('details','code'),o=el('ol');for(const x of st)o.append(el('li','',x));const h=el('summary','',t);h.append(el('span','',s));d.append(h,o,el('pre','',c.x),copyBtn(c.x,c.f));$('co').append(d)}
+}</script></body></html>
